@@ -1,0 +1,57 @@
+/* 预览页样式。toolkit view 会对 .css 走 PostCSS，普通 CSS 即可。 */
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f7f8fa;
+  color: #1f2328;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+#summary {
+  margin: 0 0 24px;
+  color: #656d76;
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 12px;
+}
+
+.preview {
+  margin: 0;
+  padding: 16px 8px 10px;
+  border: 1px solid #e1e4e8;
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.preview:hover {
+  border-color: #0969da;
+  transform: translateY(-2px);
+}
+
+.preview i {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.preview figcaption {
+  margin-top: 10px;
+  font-size: 11px;
+  color: #656d76;
+  word-break: break-all;
+}

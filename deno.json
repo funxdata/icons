@@ -1,0 +1,20 @@
+{
+  "version": "0.1.0",
+  "tasks": {
+    "build": "deno run -A ./src/build.ts",
+    "pack": "deno task build",
+    "view": "deno run -A ./src/view.ts"
+  },
+  "imports": {
+    "@funxdata/toolkit": "jsr:@funxdata/toolkit@^0.2.23",
+    "svg2ttf": "npm:svg2ttf@^6.0.3",
+    "svgicons2svgfont": "npm:svgicons2svgfont@^15.0.1",
+    "ttf2eot": "npm:ttf2eot@^3.1.0",
+    "ttf2woff": "npm:ttf2woff@^3.0.0",
+    "ttf2woff2": "npm:ttf2woff2@^8.0.1"
+  },
+  "nodeModulesDir": "none",
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "esnext", "deno.ns"]
+  }
+}

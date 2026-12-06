@@ -1,38 +1,91 @@
-name: funxdataicons
+name: Release icons
 
 on:
   push:
-    branches: [main]
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
-  build:
+  publish:
+    name: Build and publish
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      # 第一步：Checkout 代码
-      - name: Checkout code
-        uses: actions/checkout@v3
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      # 第二步：安装 Node.js 和依赖
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
         with:
-          node-version: '22'
+          deno-version: v2.x
+
+      - name: Resolve version
+        id: pkg
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          version=$(jq -r '.version // empty' dytes.json)
+          if [ -z "$version" ]; then
+            echo "::error file=dytes.json::缺少 version"
+            exit 1
+          fi
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            tag_version="${GITHUB_REF_NAME#v}"
+            if [ "$tag_version" != "$version" ]; then
+              echo "::error::tag $GITHUB_REF_NAME 与 dytes.json 的 $version 不一致"
+              exit 1
+            fi
+          fi
+
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "发布 icons@$version"
 
       - name: Install dependencies
-        run: npm install
+        run: deno install --frozen
 
-      # ✅ 第三步：创建 public 目录（如不存在）
-      - name: Ensure public directory exists
-        run: mkdir -p public
+      - name: Build font
+        run: deno task build
 
-      # 第四步：运行打包命令
-      - name: Run npm pack
-        run: npm run pack
+      - name: Verify export files
+        shell: bash
+        run: |
+          set -euo pipefail
+          failed=0
+          while IFS=$'\t' read -r source target; do
+            file="${source#./}"
+            if [ ! -s "$file" ]; then
+              echo "::error file=${file}::导出文件不存在或为空（${target}）"
+              failed=1
+            fi
+          done < <(jq -r '.exports | to_entries[] | "\(.key)\t\(.value)"' dytes.json)
+          if [ "$failed" -ne 0 ]; then
+            exit 1
+          fi
 
-      # 第五步：上传文件到 Upyun
-      - name: Upload files to Upyun via custom script
-        env:
-          AccessKey: ${{ secrets.AccessKey }}
-          SecretAccessKey: ${{ secrets.SecretAccessKey }}
-          UPX_SERVICENAME: ${{ secrets.UPX_SERVICENAME }}
-        run: npm run public
+      - name: Check package
+        uses: dytescn/dytes@v0.2.33
+        with:
+          command: check
+          dir: .
+
+      - name: Preview publish
+        uses: dytescn/dytes@v0.2.33
+        with:
+          command: publish
+          args: --dry-run
+          dir: .
+
+      - name: Publish
+        uses: dytescn/dytes@v0.2.33
+        with:
+          command: publish
+          dir: .
