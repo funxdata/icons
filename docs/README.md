@@ -8,6 +8,20 @@
 | CDN 直连             | 页面公网可访问，希望不安装、直接引用 | [cdn.md](./cdn.md)     |
 | dytes 安装（本地化） | 应用由 dytes 管理，或内网 / 离线环境 | [dytes.md](./dytes.md) |
 
+使用前请先看 [usage.md](./usage.md)，其中包含 class 命名、尺寸 / 颜色、无障碍、
+新增图标与版本升级的规范。遇到图标不显示等问题见
+[troubleshooting.md](./troubleshooting.md)。
+
+## 文档索引
+
+| 文档                                       | 内容                                                   |
+| ------------------------------------------ | ------------------------------------------------------ |
+| [usage.md](./usage.md)                     | 使用方式与规范：引入、class 规则、无障碍、源文件、发布 |
+| [cdn.md](./cdn.md)                         | CDN 直连                                               |
+| [dytes.md](./dytes.md)                     | dytes 本地安装                                         |
+| [icons.md](./icons.md)                     | 当前全部图标名                                         |
+| [troubleshooting.md](./troubleshooting.md) | 常见问题与排查步骤                                     |
+
 ## 产物
 
 每个版本包含以下文件：

@@ -4,12 +4,153 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>funxdata icons</title>
+    <meta
+      name="description"
+      content="funxdata icons —— 把 icons/*.svg 打包成图标字体的图标库。"
+    />
+    <meta name="theme-color" content="#f8fafc" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238b5cf6'/%3E%3Cpath d='M16 8l8 8-8 8-8-8z' fill='white'/%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="/assets/css/base.css" />
   </head>
   <body>
-    <h1>funxdata icons</h1>
-    <p id="summary">正在加载图标…</p>
-    <div class="grid" id="grid"></div>
+    <header class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="topbar">
+          <a class="brand" href="/">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <span class="brand__name">funxdata<span>icons</span></span>
+          </a>
+          <div class="topbar__actions">
+            <a
+              class="topbar__link"
+              href="https://github.com/funxdata/icons"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
+            <span class="version" id="version">v0.1.0</span>
+          </div>
+        </div>
+
+        <div class="hero__meta">
+          <p><span id="icon-count">150</span> icons</p>
+          <span class="dot" aria-hidden="true"></span>
+          <p>MIT license</p>
+          <span class="dot" aria-hidden="true"></span>
+          <p>Icon font</p>
+        </div>
+
+        <h1 class="hero__title">
+          为 funxdata 打造的高质量图标字体，<br class="hero__br" />
+          一套 class 覆盖全站。
+        </h1>
+
+        <div class="hero__links">
+          <a
+            class="hero__link"
+            href="https://github.com/funxdata/icons/tree/main/docs"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <i class="icon-list" aria-hidden="true"></i>
+            Documentation
+          </a>
+          <a
+            class="hero__link"
+            href="https://github.com/funxdata/icons"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <i class="icon-github" aria-hidden="true"></i>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="searchbar">
+        <div class="container searchbar__inner">
+          <div class="searchbar__field">
+            <svg
+              class="searchbar__icon"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <input
+              id="search"
+              type="search"
+              placeholder="Search all icons..."
+              aria-label="Search all icons"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="tabs" role="tablist" aria-label="图标变体">
+          <button
+            class="tab is-active"
+            id="tab-outline"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="grid"
+            data-filter="outline"
+          >
+            <span>Outline</span>
+          </button>
+          <button
+            class="tab"
+            id="tab-filled"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="grid"
+            data-filter="filled"
+          >
+            <span>Filled</span>
+          </button>
+          <span class="tabs__meta" id="tab-meta">1000×1000, icon font</span>
+        </div>
+
+        <div
+          class="icon-grid"
+          id="grid"
+          role="tabpanel"
+          aria-labelledby="tab-outline"
+        ></div>
+
+        <p class="empty" id="empty" hidden></p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>funxdata icons · 图标字体</p>
+        <p>
+          Built with
+          <a href="https://deno.com/" target="_blank" rel="noreferrer">Deno</a>
+        </p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/app.ts"></script>
   </body>
-  <script type="module" src="/src/app.ts"></script>
 </html>

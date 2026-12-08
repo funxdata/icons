@@ -54,6 +54,10 @@ deno task view
 deno task view --port 9000 --no-open
 ```
 
+预览页（`index.html` + `src/app.ts`）的版式参考
+[heroicons.com](https://heroicons.com/outline)：吸顶搜索、Outline / Filled
+切换，点击任意图标可复制 HTML 片段或 `icon-*` class 名。
+
 ## 构建
 
 ```bash
@@ -107,6 +111,10 @@ dytes publish --dry-run
 ```html
 <i class="icon-home"></i>
 ```
+
+- 使用方式与规范：[docs/usage.md](./docs/usage.md)
+- 全部图标名：[docs/icons.md](./docs/icons.md)
+- 常见问题与排查：[docs/troubleshooting.md](./docs/troubleshooting.md)
 
 ## License
 

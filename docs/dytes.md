@@ -113,4 +113,5 @@ dytes install web icons --version 0.1.0
 - **找不到包**：确认应用根 `dytes.json` 的 `dependencies-web` 已写入 `icons`，
   并且包名是 `icons`（不是 `funxicons`）；
 - **图标不显示**：检查 `web/icons/ic.css` 是否可访问，以及页面使用的 class
-  是否为 `icon-<name>`（可用 `web/icons/ic.json` 查看全部名称）。
+  是否为 `icon-<name>`（可用 `web/icons/ic.json` 查看全部名称）。更多排查见
+  [troubleshooting.md](./troubleshooting.md)。

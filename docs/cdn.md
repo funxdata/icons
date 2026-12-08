@@ -9,7 +9,7 @@
 ```html
 <link
   rel="stylesheet"
-  href="http://packages.test.upcdn.net/webs/icons/0.1.0/ic.css"
+  href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css"
 />
 ```
 
@@ -25,8 +25,8 @@
 全部图标名称可以在 `ic.json` 或预览页中查看：
 
 ```text
-http://packages.test.upcdn.net/webs/icons/0.1.0/ic.json
-http://packages.test.upcdn.net/webs/icons/0.1.0/ic.html
+https://packages.funxdata.com/webs/icons/0.1.0/ic.json
+https://packages.funxdata.com/webs/icons/0.1.0/ic.html
 ```
 
 ## 3. 切换版本
@@ -36,9 +36,15 @@ URL 中的 `0.1.0` 是版本号，升级时换成新版本即可：
 ```html
 <link
   rel="stylesheet"
-  href="http://packages.test.upcdn.net/webs/icons/0.1.1/ic.css"
+  href="https://packages.funxdata.com/webs/icons/0.1.1/ic.css"
 />
 ```
 
-> 生产环境建议把测试域名 `packages.test.upcdn.net` 换成自己绑定的 CDN 域名，
-> 并使用 HTTPS。
+> 正式 CDN 域名是 `packages.funxdata.com`，请使用 HTTPS。需要自定义域名时在
+> CDN 控制台绑定后替换即可。
+
+## 4. 更多说明
+
+- class 命名、尺寸 / 颜色、无障碍等使用规范见 [usage.md](./usage.md)；
+- 图标不显示、字体未加载等问题见 [troubleshooting.md](./troubleshooting.md)；
+- 全部图标名见 [icons.md](./icons.md)，权威清单为同版本的 `ic.json`。
