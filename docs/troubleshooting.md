@@ -33,6 +33,21 @@ getComputedStyle(el, "::before").fontFamily; // 应为 "ic"
   当前字体（156 个图标，见 [icons.md](./icons.md)）没有对应字形。必须把清单同步到
   `ic.json`，或换成语义相近的现有图标。
 
+## 图标全部不显示，且 `ic.css` 返回 `application/octet-stream`
+
+`icons@0.1.1` / `0.1.2` 发布到 CDN 的产物缺少正确的 `Content-Type`，浏览器会拒绝把它当作样式表加载，所有 `icon-*` 都是空白：
+
+```bash
+curl -s -o /dev/null -w "%{content_type}\n" \
+  https://packages.funxdata.com/webs/icons/0.1.2/ic.css
+# application/octet-stream   ← 应为 text/css; charset=utf-8
+```
+
+这是发布工具的问题（[dytes#42](https://github.com/dytescn/dytes/issues/42)），不是页面或图标名的问题。修复前：
+
+- CDN 模式继续使用 `0.1.0`（其产物 MIME 正常，但没有 6 个新 chat 图标）；
+- 需要 `0.1.2` 的新图标时改用 [dytes 安装模式](./dytes.md)，本地文件不依赖 CDN 的 MIME。
+
 ## 所有图标都显示为方框 / 豆腐块
 
 字体文件没有加载成功，浏览器回退到系统字体。

@@ -95,7 +95,7 @@ dytes install web icons --version 0.1.2
 | -------- | -------------------------------------------------- | ------------------------------------------ |
 | 页面引用 | 远端 URL                                           | 本地 `/web/icons/ic.css`                   |
 | 网络     | 需要能访问 CDN                                     | 安装后不需要                               |
-| MIME     | 依赖 CDN 配置（当前为 `application/octet-stream`） | 由本地 Web 服务器决定                      |
+| MIME     | 受产物 `Content-Type` 影响（0.1.1 / 0.1.2 为 `application/octet-stream`，见 [dytes#42](https://github.com/dytescn/dytes/issues/42)） | 由本地 Web 服务器决定                      |
 | 跨域     | 字体需 CORS（CDN 已开启）                          | 通常同源，无此问题                         |
 | 版本管理 | 改 URL 中的版本号                                  | `dytes.json` / `dytes install icons@x.y.z` |
 | 适用场景 | 公网页面、快速接入                                 | dytes 应用、内网、离线                     |

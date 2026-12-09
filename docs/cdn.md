@@ -9,9 +9,14 @@
 ```html
 <link
   rel="stylesheet"
-  href="https://packages.funxdata.com/webs/icons/0.1.2/ic.css"
+  href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css"
 />
 ```
+
+> ⚠️ 当前 `0.1.1` / `0.1.2` 的 CDN 产物 `Content-Type` 是
+> `application/octet-stream`（见 [dytes#42](https://github.com/dytescn/dytes/issues/42)），
+> 浏览器不会把它当作样式表，图标会全部空白。在 dytes 修复并重发之前请继续用
+> `0.1.0`；需要 `0.1.2` 的新图标请改用 [dytes 安装模式](./dytes.md)。
 
 ## 2. 使用图标
 
@@ -25,18 +30,19 @@
 全部图标名称可以在 `ic.json` 或预览页中查看：
 
 ```text
-https://packages.funxdata.com/webs/icons/0.1.2/ic.json
-https://packages.funxdata.com/webs/icons/0.1.2/ic.html
+https://packages.funxdata.com/webs/icons/0.1.0/ic.json
+https://packages.funxdata.com/webs/icons/0.1.0/ic.html
 ```
 
 ## 3. 切换版本
 
-URL 中的 `0.1.2` 是版本号，升级时换成新版本即可：
+URL 中的 `0.1.0` 是版本号，升级时换成新版本即可。注意 `0.1.1` / `0.1.2`
+目前受上面的 `Content-Type` 问题影响，修复前不要切过去：
 
 ```html
 <link
   rel="stylesheet"
-  href="https://packages.funxdata.com/webs/icons/0.1.2/ic.css"
+  href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css"
 />
 ```
 

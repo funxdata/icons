@@ -9,9 +9,12 @@
 ```html
 <link
   rel="stylesheet"
-  href="https://packages.funxdata.com/webs/icons/0.1.2/ic.css"
+  href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css"
 />
 ```
+
+> `0.1.1` / `0.1.2` 的 CDN 产物 Content-Type 异常，待 [dytes#42](https://github.com/dytescn/dytes/issues/42)
+> 修复；当前 CDN 请用 `0.1.0`，需要 `0.1.2` 新图标请用下面的 dytes 安装方式。
 
 ### dytes 本地安装
 
@@ -34,7 +37,7 @@ class 名为 `icon-` 加上图标名（图标名即 `icons/` 下的文件名，�
 ```
 
 ```html
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/icons/0.1.2/ic.css" />
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css" />
 
 <i class="icon-home" style="font-size: 20px; color: #0969da;"></i>
 ```
