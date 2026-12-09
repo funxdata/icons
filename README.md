@@ -83,7 +83,7 @@ ic.css  ic.eot  ic.html  ic.json  ic.svg  ic.ttf  ic.woff  ic.woff2
 2. 提交后打 tag 并推送：
 
    ```bash
-   git tag v0.1.0
+   git tag v0.1.2
    git push origin main --tags
    ```
 

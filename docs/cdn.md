@@ -9,7 +9,7 @@
 ```html
 <link
   rel="stylesheet"
-  href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css"
+  href="https://packages.funxdata.com/webs/icons/0.1.2/ic.css"
 />
 ```
 
@@ -25,18 +25,18 @@
 全部图标名称可以在 `ic.json` 或预览页中查看：
 
 ```text
-https://packages.funxdata.com/webs/icons/0.1.0/ic.json
-https://packages.funxdata.com/webs/icons/0.1.0/ic.html
+https://packages.funxdata.com/webs/icons/0.1.2/ic.json
+https://packages.funxdata.com/webs/icons/0.1.2/ic.html
 ```
 
 ## 3. 切换版本
 
-URL 中的 `0.1.0` 是版本号，升级时换成新版本即可：
+URL 中的 `0.1.2` 是版本号，升级时换成新版本即可：
 
 ```html
 <link
   rel="stylesheet"
-  href="https://packages.funxdata.com/webs/icons/0.1.1/ic.css"
+  href="https://packages.funxdata.com/webs/icons/0.1.2/ic.css"
 />
 ```
 

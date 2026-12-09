@@ -14,9 +14,9 @@ dytes install web icons
 锁定版本：
 
 ```bash
-dytes install web icons@0.1.0
+dytes install web icons@0.1.2
 # 等价写法
-dytes install web icons --version 0.1.0
+dytes install web icons --version 0.1.2
 ```
 
 安装过程会：
@@ -28,7 +28,7 @@ dytes install web icons --version 0.1.0
    ```json
    {
      "dependencies-web": {
-       "icons": "0.1.0"
+       "icons": "0.1.2"
      }
    }
    ```
@@ -83,7 +83,7 @@ dytes install web icons --version 0.1.0
 - 指定版本：
 
   ```bash
-  dytes install web icons@0.1.1
+  dytes install web icons@0.1.2
   ```
 
 - 内网 / 离线环境：安装完成后整个 `web/icons/` 可以随应用一起分发， 不再访问

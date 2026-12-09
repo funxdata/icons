@@ -9,7 +9,7 @@
 ```html
 <link
   rel="stylesheet"
-  href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css"
+  href="https://packages.funxdata.com/webs/icons/0.1.2/ic.css"
 />
 ```
 
@@ -34,7 +34,7 @@ class 名为 `icon-` 加上图标名（图标名即 `icons/` 下的文件名，�
 ```
 
 ```html
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css" />
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/icons/0.1.2/ic.css" />
 
 <i class="icon-home" style="font-size: 20px; color: #0969da;"></i>
 ```
@@ -136,7 +136,7 @@ deno task build
 校验示例（Deno）：
 
 ```ts
-const version = "0.1.0";
+const version = "0.1.2";
 const base = `https://packages.funxdata.com/webs/icons/${version}`;
 const icons = await (await fetch(`${base}/ic.json`)).json() as Record<string, number>;
 const names = new Set(Object.keys(icons));
